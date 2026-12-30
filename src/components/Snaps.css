@@ -1,0 +1,14 @@
+/* Photos somebody took, dropped on the table. Nobody lines them up. */
+.snaps { margin: 0; }
+.snaps ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; }
+.snaps li { flex: 0 1 clamp(130px, 18vw, 290px); min-width: 0; margin: 0 -8px; background: #fff; padding: clamp(6px, .7vw, 12px) clamp(6px, .7vw, 12px) clamp(20px, 2.6vw, 42px); box-shadow: 0 1px 0 rgba(63, 24, 9, .2), 0 10px 24px rgba(63, 24, 9, .2); transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+.snaps img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.snaps li:nth-child(5n + 1) { transform: rotate(-4deg); } .snaps li:nth-child(5n + 2) { transform: rotate(2.4deg) translateY(14px); z-index: 1; }
+.snaps li:nth-child(5n + 3) { transform: rotate(-1.6deg) translateY(-6px); } .snaps li:nth-child(5n + 4) { transform: rotate(3.6deg) translateY(10px); z-index: 1; }
+.snaps li:nth-child(5n + 5) { transform: rotate(-2.8deg); }
+.snaps li:hover { transform: scale(1.12); z-index: 2; }
+.snaps figcaption { margin-top: var(--s6); text-align: center; }
+@media (max-width: 700px) {
+  .snaps ul { flex-wrap: wrap; row-gap: 14px; } .snaps li { flex: 0 0 34%; margin: 0 -4px; }
+  .snaps li:nth-child(n + 4) { margin-top: -4px; }
+}

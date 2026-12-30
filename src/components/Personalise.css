@@ -1,0 +1,61 @@
+/* Where a visitor puts their photo, their words and their colour. See Personalise.jsx.
+   The card and the tag are sized in em, so whoever places them only sets a font size. */
+
+/* ── the photo card ── */
+.pola { position: relative; width: 10em; flex: none; transition: transform .35s var(--ease); }
+.pola label { display: block; padding: .62em .62em 0; background: #fff; box-shadow: 0 .1em .2em rgba(63, 24, 9, .24), 0 .8em 1.8em rgba(63, 24, 9, .28); color: var(--ink); cursor: pointer; }
+.pola__pic { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; background: var(--sand); outline: 2px dashed color-mix(in srgb, var(--brand) 62%, transparent); outline-offset: -.5em; transition: background-color .2s ease; }
+.pola__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pola__pic svg { width: 3.5em; height: 3.5em; overflow: visible; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.pola__pic circle { fill: var(--brand); } .pola__pic path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+.pola__say { display: grid; place-items: center; height: 2.7em; font: 400 1.08em/1 var(--serif); white-space: nowrap; }
+.pola.is-full .pola__pic { outline: 0; } .pola.is-full .pola__say { font: 600 max(14px, .84em)/1 var(--sans); }
+.pola:is(:hover, .is-over) .pola__pic { background: #EFCFBA; } .pola:is(:hover, .is-over) .pola__pic svg { transform: scale(1.14) rotate(90deg); }
+.pola label:has(input:focus-visible) { outline: 3px solid var(--fg, var(--ink)); outline-offset: 4px; }
+.pola__x { position: absolute; right: -14px; top: -14px; }
+.pola__err { position: absolute; left: 0; top: calc(100% + 8px); z-index: 2; width: max(100%, 230px); padding: 10px 14px; background: var(--white); color: var(--ink); font: 600 15px/1.35 var(--sans); }
+
+/* a round cross that takes one thing off again */
+.x-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--cream); cursor: pointer; box-shadow: 0 0 0 3px var(--cream); }
+.x-btn svg { width: 18px; height: 18px; } .x-btn:hover { background: var(--brand); }
+
+/* ── the tag ── */
+.nametag { position: relative; display: block; width: 16em; cursor: text; color: var(--ink); transition: transform .35s var(--ease); }
+/* the shadow is on the paper alone, so typing never has to draw it again */
+.nametag__paper { position: absolute; inset: 0; filter: drop-shadow(0 .1em .1em rgba(63, 24, 9, .22)) drop-shadow(0 .6em .9em rgba(63, 24, 9, .22)); }
+.nametag__paper::before { content: ''; position: absolute; inset: 0; background: #fff; clip-path: polygon(1.9em 0, 100% 0, 100% 100%, 1.9em 100%, 0 calc(100% - 1.7em), 0 1.7em); mask: radial-gradient(circle .46em at 1.45em 50%, transparent 96%, #000); -webkit-mask: radial-gradient(circle .46em at 1.45em 50%, transparent 96%, #000); }
+.nametag__in { position: relative; display: block; padding: 1.05em 1.3em 1.15em 3em; }
+.nametag small { display: block; font: 600 max(14px, .82em)/1.25 var(--sans); color: var(--muted); white-space: nowrap; }
+.nametag input { display: block; width: 100%; min-width: 0; margin-top: .16em; padding: 0 0 .1em; border: 0; border-bottom: 2px solid var(--accent); border-radius: 0; background: none; color: var(--brand); font: 400 max(19px, 1.5em)/1.25 var(--serif); caret-color: var(--brand); }
+.nametag input:focus { outline: 0; border-color: var(--brand); }
+.nametag input::placeholder { color: var(--ink); opacity: 1; }
+.nametag:has(input:focus-visible)::after { content: ''; position: absolute; inset: -5px; border: 3px solid var(--fg, var(--ink)); pointer-events: none; }
+/* a cursor already blinking in it, so it reads as a place to type */
+.nametag:not(.is-full):not(:focus-within) .nametag__in::after { content: ''; position: absolute; left: 2.72em; bottom: 1.5em; width: 2px; height: 1.55em; background: var(--brand); animation: caret 1.1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nametag .nametag__in::after { animation: none !important; } }
+
+/* ── the colour ── */
+.hue { position: relative; display: inline-flex; }
+.hue label { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.hue label > svg { width: 24px; height: 24px; flex: none; } .hue .btn > svg { width: 20px; height: 20px; }
+.hue input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }   /* lies over the button, unseen, so a tap opens the picker */
+.hue label:has(input:focus-visible) { outline: 3px solid var(--fg, var(--ink)); outline-offset: 3px; }
+/* the cross sits on the corner, the same as on the photo card, so nothing beside it moves */
+.hue .x-btn { position: absolute; right: -8px; top: -14px; width: 30px; height: 30px; } .hue .x-btn svg { width: 14px; height: 14px; } .hue .x-btn::before { content: ''; position: absolute; inset: -7px; }
+
+/* ── together, on the Gifts page and each gift's page ── */
+.personalise { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s4) clamp(18px, 2vw, 32px); align-items: center; font-size: clamp(14px, 1.25vw, 17px); max-width: 520px; }
+.personalise .pola { transform: rotate(-3deg); }
+.personalise .nametag { width: 100%; max-width: 17em; transform: rotate(1.5deg); }
+.personalise :is(.pola, .nametag):is(:hover, :focus-within) { transform: none; }
+.personalise__side { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 1.3em; min-width: 0; }
+.personalise :is(.fit, .personalise__note) { grid-column: 1 / -1; }
+.personalise__note { margin: var(--s1) 0 0; text-wrap: pretty; font-size: var(--fs-sm); line-height: 1.45; }
+@media (max-width: 700px) { .personalise { font-size: clamp(12.5px, 3.6vw, 15px); column-gap: 16px; } }
+@media (max-width: 374px) { .personalise { font-size: 11px; column-gap: 14px; } .personalise .nametag small { white-space: normal; } .personalise .nametag__in { padding: 1em 1.2em 1em 2.7em; } .personalise .nametag__in::after { display: none; } }
+
+/* ── the plain photo button, in the order panel ── */
+.photo-btn { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+.photo-btn__x { padding: 10px 0; font-size: var(--fs-sm); }
+.photo-btn__err { flex-basis: 100%; font-size: var(--fs-sm); line-height: 1.4; max-width: 34ch; }

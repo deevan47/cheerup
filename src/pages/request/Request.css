@@ -1,0 +1,34 @@
+.request { padding: clamp(24px, 3.4vw, 56px) 0 var(--section-y); }
+.request__head { display: grid; gap: 0 var(--s8); align-items: end; }
+@media (min-width: 1000px) { .request__head { grid-template-columns: 1.7fr 1fr; } }
+
+.request__many { margin: var(--s4) 0 0; font-size: var(--fs-lead); } .request__head .request__many { grid-column: 1 / -1; }
+.sketch { margin-top: var(--s6); }
+.sketch__on, .sketch__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s2); }
+/* a pad: wire rings along the top, and the paper cut along the smile */
+.sketch__paper { position: relative; margin: 34px 0 var(--s5); background: radial-gradient(ellipse at 50% 42%, #FFFDFA 0 30%, #F7ECE2 78%); border-radius: 14px 14px 50% 50% / 14px 14px 9% 9%; }
+.sketch__paper::before {
+  content: ''; position: absolute; z-index: 1; left: 3%; right: 3%; top: -22px; height: 44px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='36' r='5' fill='%236E2B10'/%3E%3Cpath d='M22 36C12 36 12 5 22 5s10 14 6 22' fill='none' stroke='%233F1809' stroke-width='4.500' stroke-linecap='round'/%3E%3C/svg%3E") 50% 0 / 44px 44px repeat-x;
+}
+.sketch canvas { display: block; width: 100%; aspect-ratio: 1000 / 760; touch-action: none; cursor: crosshair; }
+@media (min-width: 1000px) { .sketch canvas { aspect-ratio: 1000 / 760; width: min(100%, calc(78svh * 1000 / 760)); margin: 0 auto; } }
+.sketch__hint { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; pointer-events: none; font: 400 clamp(19px, 2.1vw, 32px)/1.05 var(--serif); color: var(--brand); transform: rotate(-4deg); }
+.sketch__hint.is-low { padding-top: 14%; }
+.sketch__tools { gap: var(--s2) var(--s5); }
+.sketch__tools .btn { margin-left: auto; }
+.sketch__tools button:disabled { opacity: .45; cursor: default; }
+.sketch__pens { display: flex; gap: var(--s2); }
+.sketch__pens button { width: 44px; height: 44px; border: 4px solid var(--sand); border-radius: 50%; cursor: pointer; }
+.sketch__pens button[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink); }
+.sketch__note { margin: var(--s2) 0 0; min-height: 1.6em; font-weight: 600; }
+
+.request__grid { margin-top: var(--s8); display: grid; gap: var(--s7) var(--s8); align-items: start; }
+.request__form { display: grid; gap: var(--s5); }
+.req__kinds { border: 0; margin: 0; padding: 0; min-width: 0; }
+.req__kinds legend { padding: 0; margin-bottom: var(--s3); font-weight: 700; font-size: var(--fs-sm); }
+.req__chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.req__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--s4); }
+.request__label { margin: 0 0 var(--s3); font-weight: 700; font-size: var(--fs-sm); }
+.request__msg { margin: 0 0 var(--s5); padding: 20px 26px; border-radius: 34px 34px 6px 34px; background: var(--brand); color: var(--cream); white-space: pre-line; overflow-wrap: anywhere; line-height: 1.5; }
+@media (min-width: 1000px) { .request__grid { grid-template-columns: 1.35fr 1fr; } .request__side { position: sticky; top: calc(var(--hdr) + 32px); } }

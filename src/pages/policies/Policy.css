@@ -1,0 +1,12 @@
+.policy { padding: clamp(24px, 4vw, 64px) 0 var(--section-y); }
+.policy__grid { display: grid; gap: var(--s6) var(--s8); }
+.policy__nav { display: flex; flex-wrap: wrap; gap: 0 var(--s5); font-weight: 600; }
+.policy__nav a { padding: 10px 0; color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.policy__nav a:hover, .policy__nav a[aria-current] { color: var(--brand); text-decoration-color: currentColor; }
+.policy__title { margin: 0; font: 700 var(--fs-lead)/1.3 var(--sans); }
+.policy__short { margin: var(--s3) 0 var(--s7); font: 400 clamp(24px, 2.9vw, 46px)/1.12 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+.policy__body { max-width: 40em; line-height: 1.65; }
+.policy__body p { margin: 0 0 1.1em; }
+.policy__body a { color: var(--brand); }
+.policy__date { margin: var(--s7) 0 0; font-size: var(--fs-sm); color: var(--muted); }
+@media (min-width: 1000px) { .policy__grid { grid-template-columns: 220px 1fr; } .policy__nav { flex-direction: column; position: sticky; top: calc(var(--hdr) + 24px); align-self: start; } }

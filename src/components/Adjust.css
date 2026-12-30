@@ -1,0 +1,25 @@
+/* The handles on the visitor's photo. See Adjust.jsx. */
+.adjust { position: absolute; inset: 0; pointer-events: none; }
+.adjust__box { position: absolute; pointer-events: auto; touch-action: none; cursor: move; outline: 0; }
+.adjust__box::before { content: ''; position: absolute; inset: -1px; border: 2px dashed var(--cream); filter: drop-shadow(0 0 1px rgba(63, 24, 9, .9)); pointer-events: none; }
+.adjust__box::after { content: ''; position: absolute; inset: -12px; z-index: -1; }   /* a little more to take hold of */
+.adjust__box:focus-visible::before { border-style: solid; }
+.adjust__box i, .adjust__box b { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 2px var(--brand); touch-action: none; }
+.adjust__box i::before, .adjust__box b::before { content: ''; position: absolute; inset: -12px; border-radius: 50%; }
+.adjust__box i:nth-of-type(1) { left: -9px; top: -9px; cursor: nwse-resize; } .adjust__box i:nth-of-type(2) { right: -9px; top: -9px; cursor: nesw-resize; }
+.adjust__box i:nth-of-type(3) { left: -9px; bottom: -9px; cursor: nesw-resize; } .adjust__box i:nth-of-type(4) { right: -9px; bottom: -9px; cursor: nwse-resize; }
+.adjust__box b { left: 50%; top: -34px; margin-left: -8px; background: var(--brand); box-shadow: 0 0 0 2px var(--cream); cursor: grab; }
+.adjust__box b::after { content: ''; position: absolute; left: 50%; top: 100%; height: 16px; margin-left: -1px; border-left: 2px solid var(--cream); }
+.adjust__box b.is-under { top: auto; bottom: -34px; } .adjust__box b.is-under::after { top: auto; bottom: 100%; }
+/* a finger covers most of the photo on a phone: two fingers and the sliders do the turning */
+@media (pointer: coarse) { .adjust__box i:not(:nth-of-type(4)), .adjust__box b { display: none; } }
+
+/* the two sliders are always the same length, side by side */
+.fit { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 clamp(18px, 2.4vw, 34px); }
+.fit__top { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); }
+.fit p, .fit--no { margin: 0; font-weight: 600; font-size: 16px; line-height: 1.4; text-align: left; } .fit--no { display: block; }
+.fit p span { display: inline-block; } .fit p span:nth-child(2) { display: none; }
+@media (pointer: coarse) { .fit p span:nth-child(2) { display: inline-block; } }
+.fit label { display: flex; align-items: center; gap: 10px; min-width: 0; font: 600 var(--fs-sm)/1 var(--sans); }
+.fit .range { flex: 1; width: 100%; min-width: 0; }
+.fit button { flex: none; padding: 8px 0; font-size: 16px; } .fit button:disabled { visibility: hidden; }   /* nothing to put back yet */

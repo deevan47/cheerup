@@ -1,0 +1,20 @@
+/* The order panel. Rendered only while open (see OrderSheet.jsx). */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(63, 24, 9, .55); animation: fade .3s ease both; }
+@keyframes fade { from { opacity: 0; } }
+.sheet { position: fixed; inset: 0 0 0 auto; z-index: 41; width: min(560px, 100%); animation: sheet-in .42s var(--ease) both; overflow-y: auto; }
+@keyframes sheet-in { from { transform: translateX(104%); } to { transform: none; } }
+.sheet__show { position: relative; padding: var(--s4) var(--gutter) 0; }
+.sheet__gift { position: relative; width: min(300px, 68%); margin: 0 auto -6px; }
+.sheet__look .fit { flex-basis: 100%; }
+.sheet__close { position: absolute; right: var(--gutter); top: var(--s4); }
+.sheet__form { padding: var(--s5) var(--gutter) 0; display: flex; flex-direction: column; gap: var(--s5); }
+.sheet__title { margin: 0; font: 400 var(--fs-h2)/1 var(--serif); letter-spacing: -.02em; }
+.sheet__title:focus { outline: none; }
+.sheet__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: var(--s4); }
+.sheet__note { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+/* always in sight, so nobody has to go through the whole form to order */
+.sheet__foot { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(var(--gutter) * -1); padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--cream); border-top: 1.5px solid var(--line); }
+.sheet__send { width: 100%; }
+.sheet__hint { margin: calc(var(--s4) * -1) 0 0; line-height: 1.4; }
+.sheet__look { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
+@media (max-width: 420px) { .sheet { --gutter: 18px; } }

@@ -1,0 +1,25 @@
+/* A numbered photo space. See Slot.jsx. */
+.slot { position: relative; overflow: hidden; }
+.slot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slot--drawn { display: grid; place-items: center; }
+/* a photo with no background is shown whole; any other fills its space */
+.slot--clear { overflow: visible; border-radius: 0 !important; background: none !important; }
+.slot--clear > img { object-fit: contain; object-position: 50% 100%; }
+
+/* Only ever drawn by `npm run dev`. */
+.slot__tag {
+  position: absolute; left: 8px; top: 8px; z-index: 3; max-width: calc(100% - 16px);
+  padding: 4px 9px; border-radius: 99px; background: var(--cream); color: var(--ink);
+  font: 500 13px/1.35 var(--sans); box-shadow: 0 1px 4px rgba(63, 24, 9, .3);
+}
+.slot__tag b { font-weight: 700; color: var(--brand); }
+.slot__tag--big {
+  position: static; display: grid; gap: 4px; justify-items: center; text-align: center; padding: 22px 28px;
+  border-radius: 14px; font-size: 18px;
+}
+.slot__tag--big b { font-size: 30px; line-height: 1.1; }
+.slot__tag--big small { font-size: 14px; color: var(--muted); }
+.hide-tags .slot__tag { display: none; }
+.photolist { bottom: 12px; }
+@media (max-width: 1099px) { .photolist { bottom: 90px; } }
+@media (max-width: 700px) { .photolist { transform: scale(.72); transform-origin: 0 100%; } .photolist__tags { display: none; } }   /* above the WhatsApp bar */

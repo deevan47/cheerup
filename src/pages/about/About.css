@@ -1,0 +1,20 @@
+.about { display: grid; align-items: center; gap: var(--s6) var(--s7); padding-bottom: clamp(24px, 4vw, 64px); }
+.about__text { padding-top: clamp(24px, 4vw, 64px); min-width: 0; }
+.about .h-page { font-size: clamp(40px, 6vw, 92px); line-height: .95; }
+/* a print of a photo, a little crooked */
+.about__photo { position: relative; z-index: 2; justify-self: center; width: min(480px, 84%); aspect-ratio: 4 / 5; border: solid #fff; border-width: clamp(10px, 1vw, 18px) clamp(10px, 1vw, 18px) clamp(46px, 5vw, 80px); background: #fff; transform: rotate(2.4deg); box-shadow: 0 1px 0 rgba(63, 24, 9, .2), 0 18px 44px rgba(63, 24, 9, .3); }
+@media (min-width: 900px) { .about { grid-template-columns: 1.15fr 1fr; min-height: calc(100vh - var(--hdr)); min-height: calc(100svh - var(--hdr)); } }
+
+/* the whole team */
+.team { padding-bottom: var(--section-y); }
+.team ul { list-style: none; margin: var(--s7) 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.team li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: var(--s4); align-items: center; min-height: calc(clamp(34px, 3vw, 48px) + 22px); padding: 6px 0; border-bottom: 2px solid var(--ink); font: 400 clamp(18px, 2vw, 30px)/1.15 var(--serif); letter-spacing: -.02em; }
+.team__who { display: flex; align-items: center; justify-content: flex-end; gap: clamp(8px, 1vw, 18px); text-align: right; color: var(--brand); }
+/* the same face, all the way down: that is the joke, and the point */
+.team__who img { width: clamp(34px, 3vw, 48px); height: auto; aspect-ratio: 1; border-radius: 50%; }
+.made { padding-bottom: var(--section-y); } .made figcaption { font-size: var(--fs-lead); }
+.small { padding-bottom: var(--section-y); }
+.small .h-section { max-width: 13em; }
+.small__grid { display: grid; gap: var(--s4) var(--s8); margin: var(--s6) 0; font-size: var(--fs-lead); line-height: var(--lh-lead); }
+.small__grid p { margin: 0; }
+@media (min-width: 900px) { .small__grid { grid-template-columns: 1fr 1fr; } }

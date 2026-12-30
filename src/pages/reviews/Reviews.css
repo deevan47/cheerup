@@ -1,0 +1,18 @@
+.reviews { padding: clamp(24px, 4vw, 64px) 0 var(--section-y); }
+.reviews__head { display: grid; gap: var(--s5) var(--s8); align-items: end; }
+.reviews__head > * { min-width: 0; }
+.reviews__head .lead { margin: 0 0 var(--s5); }
+@media (min-width: 1000px) { .reviews__head { grid-template-columns: 1.6fr 1fr; } }
+.hang { list-style: none; margin: var(--s8) 0 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 3vw, 48px); align-items: start; }
+.hang li { position: relative; transform-origin: 50% -30px; transition: transform .6s cubic-bezier(.3, 1.6, .5, 1); }
+.hang li:nth-child(1) { transform: rotate(-3deg); } .hang li:nth-child(2) { transform: rotate(2deg); margin-top: 12%; }
+.hang li:nth-child(3) { transform: rotate(-1.2deg); margin-top: 3%; } .hang li:nth-child(4) { transform: rotate(3.4deg); margin-top: 16%; }
+.hang li:hover { transform: none; }   /* somebody had to straighten them */
+.hang__frame { aspect-ratio: 244 / 290; background: radial-gradient(ellipse at 40% 30%, #FFFDFA, #F1E3D7); color: var(--ink); box-shadow: 6px 14px 26px rgba(20, 6, 1, .38), 2px 4px 0 rgba(20, 6, 1, .25); }
+.hang__frame.slot--drawn { padding: 9%; } .hang__frame.slot--drawn > img { width: 100%; height: 100%; object-fit: cover; }
+/* the wood, laid over: the same frame the gift pages use, in this one's colour */
+.hang li > i { position: absolute; inset: 0; --f: url('../../real/soon/frame.webp') 50% 56.4% / 163.9% 137.9% no-repeat; background: var(--f), var(--wood); background-blend-mode: multiply; -webkit-mask: var(--f); mask: var(--f); pointer-events: none; }
+.hang__frame > span:not(.slot__tag) { padding: 10%; text-align: center; font: 400 clamp(17px, 1.6vw, 26px)/1.15 var(--serif); text-wrap: balance; }
+@media (max-width: 700px) { .hang { grid-template-columns: 1fr 1fr; } }
+.said { margin-top: var(--section-y); display: grid; gap: var(--s7); }
+.said figure { margin: 0; } .said blockquote { margin: 0 0 var(--s3); font: 400 clamp(21px, 2vw, 32px)/1.25 var(--serif); }

@@ -1,0 +1,99 @@
+/* Brand colours, the type scale and the spacing scale. Change a token here and it
+   changes everywhere; that is the point. Nothing below should hard-code a px font
+   size or a one-off colour.
+
+   Breakpoints used across the site, so every file agrees:
+     phone    <= 700px
+     tablet   701px - 1099px
+     desktop  >= 1100px   (header nav appears, sticky WhatsApp bar disappears)
+   The 1100px line is also NARROW_BREAKPOINT in hooks/useNarrow.js. */
+:root {
+  /* ---- Brand colours: LOCKED. Do not change these values. ----
+     Where one of them failed contrast, what it sits ON changed, never the colour. */
+  --brand: #A8461E;    /* burnt orange: buttons, accents */
+  --ink: #3F1809;      /* body text, dark backgrounds, focus ring */
+  --cream: #FAF5EF;    /* page background */
+  --sand: #F3DCCC;     /* soft panels */
+  --dark: #6E2B10;     /* eyebrows and small text on cream or sand (7.90:1 on sand) */
+  --muted: #6b4a3a;    /* secondary text and field borders (7.27:1 on cream) */
+  --accent: #DE8A57;   /* decorative only: never text, never the focus ring */
+  --line: #E6D6C7;     /* decorative dividers only: never a field border (1.31:1) */
+  --rule: rgba(63, 24, 9, .18);   /* hairlines on cream */
+  --white: #FFFDFA;    /* paper: only inside the drawn gifts and form fields */
+
+  /* ---- Brand fonts: LOCKED ---- */
+  --serif: 'CU Numerals', 'Young Serif', 'Young Serif Fallback', 'Noto Sans Devanagari', Georgia, serif;   /* CU Numerals = clean digits, 'Young Serif Fallback' = metric-matched Georgia, see fonts.css */
+  --sans: Figtree, 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ---- Type scale. ----
+     Fluid between a 360px phone and a 1440px desktop. The reading sizes are in rem (1rem is
+     16px unless somebody has asked their phone or browser for bigger letters, and then these
+     follow). A heading is about three times the body text at most, so a page never shouts. */
+  --fs-xs: .84rem;                                       /* 13.5px: legal lines, captions */
+  --fs-sm: .94rem;                                       /* 15px: meta, small links, nav */
+  --fs-body: clamp(1rem, .12vw + .97rem, 1.0625rem);     /* 16 to 17px: all body copy */
+  --fs-lead: clamp(1.0625rem, .28vw + 1rem, 1.25rem);    /* 17 to 20px: intro paragraphs */
+  --fs-h3: clamp(1.19rem, .5vw + 1.06rem, 1.5rem);       /* 19 to 24px */
+  --fs-h2: clamp(1.75rem, 2.1vw + 1.25rem, 3.25rem);     /* 28 to 52px: section headings */
+  --fs-h1: clamp(2.125rem, 3.2vw + 1.35rem, 4.5rem);     /* 34 to 72px: every inner-page H1 */
+  --lh-body: 1.6;
+  --lh-lead: 1.5;
+  --lh-head: 1;
+
+  /* ---- Spacing scale, 4px base. Every gap and padding rounds to one of these. ---- */
+  --s1: 4px;  --s2: 8px;   --s3: 12px;  --s4: 16px;  --s5: 24px;
+  --s6: 32px; --s7: 48px;  --s8: 64px;  --s9: 96px;  --s10: 128px;
+  --section-y: clamp(60px, 7vw, 116px);
+  --gutter: clamp(20px, 4vw, 56px);
+  --max: 1360px;
+  --pill: 999px;   /* the one shape rule: things you touch are round, things you look at are square */
+  --hdr: 72px;     /* header height on desktop; 64px on phones, see Header.css */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+html, body { overflow-x: clip; }
+/* Enough room for the sticky header, so a link to #mugs does not land behind it. */
+html { scroll-padding-top: calc(var(--hdr) + 24px); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* phones must not re-scale our sizes */
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 var(--fs-body)/var(--lh-body) var(--sans);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+*, *::before, *::after { box-sizing: border-box; }
+svg { display: block; }
+/* :where() keeps these at zero specificity so any class overrides them */
+:where(a) { color: var(--brand); }
+:where(a):hover { color: var(--dark); }
+::selection { background: var(--sand); color: var(--ink); }
+input, textarea, button { font: inherit; color: inherit; }
+
+/* ---- Tones ----
+   The six grounds a section or a gift can sit on. A tone sets the ground, the text
+   on it and the quieter text on it together, so contrast is decided once:
+     sand 11.8:1   cream 14.4:1   accent 5.9:1   brand 5.4:1   dark 9.6:1   ink 14.4:1 */
+.tone-sand { --bg: var(--sand); --fg: var(--ink); --soft: var(--dark); }
+.tone-cream { --bg: var(--cream); --fg: var(--ink); --soft: var(--muted); }
+.tone-accent { --bg: var(--accent); --fg: var(--ink); --soft: var(--ink); }
+.tone-brand { --bg: var(--brand); --fg: var(--cream); --soft: var(--cream); }
+.tone-dark { --bg: var(--dark); --fg: var(--cream); --soft: var(--sand); }
+.tone-ink { --bg: var(--ink); --fg: var(--cream); --soft: var(--sand); }
+[class*='tone-'] { background-color: var(--bg); color: var(--fg); }
+
+/* ---- Focus. One rule for the whole site: the ring is the tone's own text colour. ---- */
+:focus-visible { outline: 3px solid var(--fg, var(--ink)); outline-offset: 3px; }
+
+main { min-height: 70vh; transition: opacity .24s ease; }
+main:focus { outline: none; }   /* it only gets focus from the skip link */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* The sweep between pages (lib/motion.js). It waits just below the screen. The bowed
+   edges are the logo's smile, very wide. */
+.wipe { position: fixed; left: -10vw; top: 115vh; width: 120vw; height: 130vh; z-index: 60; pointer-events: none; visibility: hidden; border-radius: 50% 50% 50% 50% / 12vh 12vh 12vh 12vh; }
+.wipe.is-on { visibility: visible; pointer-events: auto; }

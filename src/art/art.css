@@ -1,0 +1,24 @@
+/* What each gift does when you point at it, or tab to it. One small thing each, the
+   thing that gift is good at. `.plays` is anything interactive that holds a drawing. */
+.art :is(.lid, .squish, .rattle, .fan-l, .fan-r) { transform-box: fill-box; }   /* only these: on anything else it would move the point a drawing is turned around */
+.art :is(.swing, .lid, .fan-l, .fan-r, .squish, .rattle, .open, .page) { transition: transform .55s cubic-bezier(.3, 1.5, .5, 1); }
+.art .swing { transform-box: view-box; transform-origin: 200px 40px; }
+.art .lid { transform-origin: 50% 100%; }
+.art .squish { transform-origin: 50% 100%; }
+.art .page { transform-box: view-box; transform-origin: 200px 60px; }
+.art .open { transform-box: view-box; transform-origin: 92px 190px; }
+.art .rattle { transform-origin: 50% 100%; }
+
+:is(a, button, article):is(:hover, :focus-visible) > :is(.art, .slot) .swing { animation: swing 1.3s ease-in-out; }
+@keyframes swing { 20% { transform: rotate(9deg); } 45% { transform: rotate(-7deg); } 70% { transform: rotate(4deg); } 88% { transform: rotate(-2deg); } }
+:is(a, button, article):is(:hover, :focus-visible) > :is(.art, .slot) .lid { transform: translateY(-26px) rotate(-7deg); }
+:is(a, button, article):is(:hover, :focus-visible) > :is(.art, .slot) .fan-l { transform: translateX(-16px) rotate(-7deg); }
+:is(a, button, article):is(:hover, :focus-visible) > :is(.art, .slot) .fan-r { transform: translateX(16px) rotate(7deg); }
+:is(a, button, article):is(:hover, :focus-visible) > :is(.art, .slot) .squish { transform: scale(1.06, .9); }
+:is(a, button, article):is(:hover, :focus-visible) > :is(.art, .slot) .rattle { transform: rotate(-5deg); }
+:is(a, button, article):is(:hover, :focus-visible) > :is(.art, .slot) .page { transform: rotate(-4deg) translateY(-6px); }
+:is(a, button, article):is(:hover, :focus-visible) > :is(.art, .slot) .open { transform: scaleX(.93) skewY(-3deg); }
+/* the mirror comes on all the way */
+.art .lit { transition: transform .7s cubic-bezier(.3, .8, .3, 1); }
+:is(a, button, article):is(:hover, :focus-visible) > :is(.art, .slot) .lit { transform: translateX(-420px); }
+@media (prefers-reduced-motion: reduce) { .art * { transition: none !important; animation: none !important; } }
